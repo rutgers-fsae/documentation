@@ -21,11 +21,9 @@ Sounds the horn and enables the acceleration pedals
 - Must check if RTD switch is up (2)
     - via GPIO (PA0)
 - If condition (1) and (2) are satisfied:
-    - enable acceleration pedals (GPIO)
+    - enable acceleration pedals (internal boolean)
     - sound horn for 2 seconds
         - via GPIO (PB0)
-    - enable the TSSI Flasher 
-        - via GPIO (PB3)
 - Must only run once
 
 ### Acceleration Pedal Plausability System
@@ -41,6 +39,7 @@ State machine to enable/disable the inverter based on throttle and brake pedals
 - If conditions (1), (2), (3), and NOT (4) are satisfied:
     - the inverter should be enabled
         - via GPIO (PB1)
+            - Inverter enable is active low, so the default should be high
     - condition (5) is then FALSE
 - If any of conditions (1), (2), or (3) is NOT satisfied while the other three are for a duration greater than 100ms, the inverter must be diabled 
     - via GPIO (PB1)
